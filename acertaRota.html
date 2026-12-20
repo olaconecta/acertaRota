@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>acertaRota</title>
+<meta name="claude:search" content="Mockup interativo do acertaRota, app para vendedores externos com visual de vidro fosco sobre um céu de amanhecer. O vendedor desliza o cartão da próxima visita para concluir ou pular, abre a rota com um toque e usa um menu flutuante ao alcance do polegar. Logo de pin que dá uma piscadela. Dados fictícios.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<style>
+:root{--ink:#1c1650;--mut:#5a5688;--glass:rgba(255,255,255,.58);--edge:rgba(255,255,255,.75);--sun:#ff9d3c;--sunD:#a84a00;--vio:#5b46e6;--ok:#0f7a55;
+--sky:linear-gradient(175deg,#7e6cf0 0%,#c9a2f2 42%,#ffc6a0 78%,#ffe3b8 100%);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f2efff;--mut:#c3bdea;--glass:rgba(28,22,70,.55);--edge:rgba(255,255,255,.18);--sunD:#ffc27a;--vio:#b6a9ff;--ok:#6ee7b7;--sky:linear-gradient(175deg,#1a1450 0%,#3b2a86 50%,#8a4a7a 100%);color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#f2efff;--mut:#c3bdea;--glass:rgba(28,22,70,.55);--edge:rgba(255,255,255,.18);--sunD:#ffc27a;--vio:#b6a9ff;--ok:#6ee7b7;--sky:linear-gradient(175deg,#1a1450 0%,#3b2a86 50%,#8a4a7a 100%);color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--sky);background-attachment:fixed;display:flex;align-items:center;justify-content:center;gap:56px;padding:16px;line-height:1.45}
+.intro{max-width:300px;display:none}
+@media(min-width:900px){.intro{display:block}}
+.intro h1{font-size:3rem;line-height:1;margin:0 0 12px;font-weight:800;letter-spacing:-.03em}
+.intro p{margin:0 0 10px;color:var(--mut)}
+.phone{position:relative;width:390px;max-width:100%;height:min(780px,calc(100dvh - 32px));border-radius:38px;overflow:hidden;background:var(--sky);box-shadow:0 30px 70px rgba(40,20,110,.35),0 0 0 8px rgba(255,255,255,.28)}
+.phone:before,.phone:after{content:"";position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none}
+.phone:before{width:240px;height:240px;background:#ffd08a;opacity:.7;top:-60px;right:-60px}
+.phone:after{width:260px;height:260px;background:#8f7bff;opacity:.55;bottom:60px;left:-90px}
+.view{position:absolute;inset:0;padding:20px 20px 120px;overflow:auto;display:none;z-index:1}.view.on{display:block}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 30px rgba(50,30,130,.15);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.logo{border:0;background:none;padding:0;cursor:pointer;width:44px;height:44px;border-radius:14px}
+.logo svg{width:44px;height:44px;display:block}
+.wink{transform-origin:50% 50%}
+.go .wink{animation:wk .6s ease-in-out}
+@keyframes wk{40%{transform:scaleY(.1)}}
+.top b{font-size:1.05rem;letter-spacing:-.01em}.top small{display:block;color:var(--mut);font-size:.78rem;margin-top:-2px}
+h2{font-size:2rem;line-height:1.05;margin:0 0 6px;letter-spacing:-.03em;font-weight:800}
+.sub{margin:0 0 18px;color:var(--mut);max-width:30ch}
+.dots{display:flex;align-items:center;margin:0 4px 18px}
+.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--vio);flex:none;background:transparent}
+.dots i.d{background:var(--vio)}.dots i.n{border-color:var(--sun);box-shadow:0 0 0 4px rgba(255,157,60,.3)}
+.dots u{flex:1;height:0;border-top:2px dotted var(--vio);opacity:.5;margin:0 2px}
+.hero{padding:22px;touch-action:pan-y;cursor:grab;position:relative}
+.hero.drag{transition:none}.hero:not(.drag){transition:transform .25s ease,opacity .25s ease}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;color:var(--sunD);background:rgba(255,157,60,.22);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.hero h3{font-size:1.65rem;line-height:1.1;margin:0 0 4px;letter-spacing:-.02em}
+.hero p{margin:0 0 4px;color:var(--mut)}
+.nudge{margin-top:12px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.45);font-size:.9rem}
+.hint{display:flex;justify-content:space-between;font-size:.78rem;color:var(--mut);margin:10px 6px 16px}
+.row{display:flex;gap:10px}
+.btn{flex:1;min-height:56px;border:0;border-radius:20px;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:linear-gradient(135deg,#ff9d3c,#ff7a59);color:#3a1600;box-shadow:0 10px 24px rgba(255,122,89,.4)}
+.btn.soft{flex:0 0 64px;background:var(--glass);border:1px solid var(--edge);color:var(--ink);font-size:1.3rem}
+.next{margin-top:20px;display:grid;gap:8px}
+.next div{padding:12px 16px;border-radius:18px;display:flex;justify-content:space-between;gap:8px;font-size:.95rem}
+.next small{color:var(--mut)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.dock{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;display:flex;gap:4px;padding:6px;border-radius:999px;width:min(310px,calc(100% - 40px))}
+.dock button{flex:1;min-height:56px;border:0;border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.dock button span{font-size:1.2rem;line-height:1}
+.dock button[aria-current=true]{background:rgba(255,255,255,.7);color:#1c1650;box-shadow:0 4px 14px rgba(50,30,130,.18)}
+.toast{position:absolute;left:20px;right:20px;top:20px;z-index:9;padding:14px 16px;border-radius:20px;font-weight:600;display:none}
+.map{height:300px;padding:8px;margin-bottom:14px}.map svg{width:100%;height:100%}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:12px}
+input,select{width:100%;min-height:52px;margin-top:6px;border-radius:16px;border:1px solid var(--edge);background:rgba(255,255,255,.7);color:#1c1650;font:inherit;padding:0 14px}
+input:focus-visible,select:focus-visible{outline:none;box-shadow:0 0 0 3px var(--sun)}
+.sale{padding:18px;margin-bottom:14px}
+.hist div{padding:12px 16px;margin-bottom:8px;border-radius:18px;display:flex;justify-content:space-between}
+.hist small{color:var(--mut)}
+@media(max-width:520px){body{padding:0}.phone{border-radius:0;height:100dvh;width:100%;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.go .wink{animation:none}.hero:not(.drag){transition:none}}
+</style>
+</head>
+<body>
+<div class="intro">
+ <h1>acertaRota</h1>
+ <p>Seu dia, no caminho certo. Deslize o cartão para a direita quando visitar, para a esquerda quando não der.</p>
+ <p>Toque na carinha do logo. Ela sempre tem uma piscadela de reserva.</p>
+</div>
+
+<main class="phone" id="phone">
+ <div class="toast glass" id="toast" role="status"></div>
+
+ <section class="view on" id="v0">
+  <div class="top">
+   <button class="logo" id="logo" aria-label="Piscadela do acertaRota">
+    <svg viewBox="0 0 44 44"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a55f2"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient></defs>
+    <path d="M22 3c8.3 0 15 6.4 15 14.6C37 28 22 41 22 41S7 28 7 17.6C7 9.400 13.700 3 22 3z" fill="url(#g)"/>
+    <circle cx="16.500" cy="17" r="2.600" fill="#fff"/>
+    <g class="wink"><path d="M24 17c1.500-2 4.500-2 6 0" stroke="#fff" stroke-width="2.400" fill="none" stroke-linecap="round"/></g>
+    <path d="M16 24c3 3 9 3 12 0" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round"/></svg></button>
+   <div><b>acertaRota</b><small>seu dia, no caminho certo</small></div>
+  </div>
+  <h2 id="hi">Bom dia, Carlos.</h2>
+  <p class="sub" id="sub">8 visitas, cerca de 3h40. Dia bonito para vender.</p>
+  <div class="dots" id="dots" aria-label="Progresso do dia"></div>
+  <article class="glass hero" id="hero" tabindex="0" aria-label="Próxima visita. Arraste para a direita para concluir ou para a esquerda para pular."></article>
+  <div class="hint"><span>← pular</span><span>visitei →</span></div>
+  <div class="row">
+   <button class="btn soft" id="skip" aria-label="Pular esta visita">✕</button>
+   <a class="btn main" id="go" target="_blank" rel="noopener">Bora até lá</a>
+   <button class="btn soft" id="ok" aria-label="Marcar como visitado">✓</button>
+  </div>
+  <div class="next" id="next"></div>
+ </section>
+
+ <section class="view" id="v1">
+  <h2>Seu caminho</h2><p class="sub">Uma linha só. Sem enrolação.</p>
+  <div class="glass map"><svg viewBox="0 0 320 300" id="svg" role="img" aria-label="Rota do dia"></svg></div>
+ </section>
+
+ <section class="view" id="v2">
+  <h2>Anotar venda</h2><p class="sub">Dois campos e pronto. Sem sinal, a gente guarda e envia depois.</p>
+  <div class="glass sale">
+   <label>Cliente<select id="cli"></select></label>
+   <label>Valor (R$)<input id="val" inputmode="decimal" placeholder="0,00"></label>
+   <button class="btn main" id="sv" style="width:100%">Salvar venda</button>
+  </div>
+  <div class="hist" id="hist"></div>
+ </section>
+
+ <nav class="dock glass" id="dock" aria-label="Menu principal">
+  <button aria-current="true" data-v="0"><span>☀</span>Hoje</button>
+  <button aria-current="false" data-v="1"><span>◎</span>Rota</button>
+  <button aria-current="false" data-v="2"><span>＋</span>Venda</button>
+ </nav>
+</main>
+
+<script>
+(function(){
+var S=[["Mercadinho São José","Rua das Flores, 123","Atrasado 5 dias","Pode faltar óleo hoje. Ofereça o fardo extra."],["Padaria Pão Quente","Av. Brasil, 450","Atrasada 2 dias","Café e açúcar saem toda semana por lá."],["Empório da Vila","Rua das Acácias, 88","Visita de hoje","Ainda não compra o produto novo."],["Mercado Estrela","Rua 7 de Setembro, 210","Visita de hoje","Cliente A: vale um papo sem pressa."],["Mercearia do Zé","Rua das Palmeiras, 31","Visita de hoje","Zé gosta de combinar o dia da próxima."],["Minimercado Ideal","Av. dos Autônomos, 90","Visita de hoje","Costuma pedir arroz e feijão juntos."],["Mercado Bom Preço","Rua do Comércio, 510","Visita de hoje","Pergunte pelo novo balcão."],["Adega Central","Rua São Paulo, 72","Visita de hoje","Último da rota. Já dá para sentir o fim do dia."]];
+var st=S.map(function(){return 0}),i=0,H=[];/*0 pendente,1 feito,2 pulado*/
+var $=function(id){return document.getElementById(id)},T=$("toast"),tm;
+function toast(m){T.textContent=m;T.style.display="block";clearTimeout(tm);tm=setTimeout(function(){T.style.display="none"},2800)}
+var Q=["Psiu, Carlos. Hoje o dia tá a seu favor.","Uma piscadela e seguimos.","Quem pisca primeiro, fecha a venda.","Bora que o óleo do Seu José não se vende sozinho."];var qi=0;
+$("logo").onclick=function(){var p=$("phone");p.classList.remove("go");void p.offsetWidth;p.classList.add("go");toast(Q[qi++%Q.length])};
+function cur(){for(var k=0;k<S.length;k++)if(st[k]==0)return k;return -1}
+function dots(){var h="";S.forEach(function(s,k){h+=(k?"<u></u>":"")+'<i class="'+(st[k]==1?"d":k==cur()?"n":"")+'"></i>'});$("dots").innerHTML=h}
+function render(){i=cur();var h=$("hero"),done=st.filter(function(x){return x==1}).length;dots();
+if(i<0){h.innerHTML='<h3>Dia fechado.</h3><p>'+done+" de "+S.length+" visitas feitas. Bom trabalho, Carlos.</p>";$("go").style.display="none";$("next").innerHTML="";$("sub").textContent="Hora de descansar, vendedor.";return}
+$("go").style.display="";var s=S[i];
+h.innerHTML='<span class="tag">'+s[2]+"</span><h3>"+s[0]+"</h3><p>"+s[1]+'</p><div class="nudge">'+s[3]+"</div>";
+var q=encodeURIComponent(s[0]+", "+s[1]+", Cotia SP");$("go").href="https://www.google.com/maps/dir/?api=1&destination="+q;
+$("sub").textContent=done+" de "+S.length+" visitas feitas. "+(done?"Isso, Carlos.":"Dia bonito para vender.");
+var n="";for(var k=i+1,c=0;k<S.length&&c<3;k++)if(st[k]==0){n+='<div class="glass"><span>'+S[k][0]+"</span><small>"+S[k][1].split(",")[0]+"</small></div>";c++}$("next").innerHTML=n}
+function fin(v){if(i<0)return;st[i]=v;var h=$("hero");h.style.transform="translateX("+(v==1?"120%":"-120%")+")";h.style.opacity="0";
+toast(v==1?"Boa, Carlos! Mais uma no bolso.":"Sem problema. Voltamos nela depois.");
+setTimeout(function(){h.classList.add("drag");h.style.transform="";h.style.opacity="";void h.offsetWidth;h.classList.remove("drag");render();sel()},260)}
+$("ok").onclick=function(){fin(1)};$("skip").onclick=function(){fin(2)};
+var hero=$("hero"),x0=null;
+hero.onpointerdown=function(e){x0=e.clientX;hero.classList.add("drag");hero.setPointerCapture(e.pointerId)};
+hero.onpointermove=function(e){if(x0===null)return;var d=e.clientX-x0;hero.style.transform="translateX("+d+"px) rotate("+d/30+"deg)"};
+hero.onpointerup=function(e){if(x0===null)return;var d=e.clientX-x0;x0=null;hero.classList.remove("drag");if(d>90)fin(1);else if(d<-90)fin(2);else hero.style.transform=""};
+hero.onkeydown=function(e){if(e.key=="ArrowRight")fin(1);if(e.key=="ArrowLeft")fin(2)};
+function map(){var p="",c="";S.forEach(function(s,k){var x=30+k*38,y=[230,150,200,90,150,60,130,210][k];p+=(k?"L":"M")+x+" "+y+" ";
+c+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="'+(st[k]==1?"#0f7a55":st[k]==2?"#9a94c8":"#5b46e6")+'"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">'+(k+1)+"</text>"});
+$("svg").innerHTML='<path d="'+p+'" fill="none" stroke="#ff9d3c" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/>'+c}
+function sel(){$("cli").innerHTML=S.map(function(s){return"<option>"+s[0]+"</option>"}).join("")}
+function hist(){$("hist").innerHTML=H.map(function(x){return'<div class="glass"><span>'+x.c+"</span><small>R$ "+x.v+"</small></div>"}).join("")}
+$("sv").onclick=function(){var v=$("val").value.trim();if(!v){toast("Faltou o valor da venda.");$("val").focus();return}H.unshift({c:$("cli").value,v:v});$("val").value="";hist();toast("Venda salva. Boa!")};
+document.querySelectorAll("#dock button").forEach(function(b){b.onclick=function(){document.querySelectorAll("#dock button").forEach(function(x){x.setAttribute("aria-current",x===b)});document.querySelectorAll(".view").forEach(function(x,k){x.classList.toggle("on",k==b.dataset.v)});if(b.dataset.v==1)map()}});
+render();sel();hist();
+setTimeout(function(){$("logo").click()},600);
+})();
+</script>
+</body>
+</html>
