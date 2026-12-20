@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>acertaRota — mockup v2</title>
+<meta name="claude:search" content="Mockup interativo do acertaRota, evolução do RotaCerta: app mobile-first para vendedores autônomos com mapa de rota, fila de visitas por status, registro de venda e modo offline. Inclui painel com melhorias por nível (vendedor, produto, tecnologia, diretoria) e roadmap de 8 semanas. Dados fictícios.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f5fb;--ink:#111827;--mut:#4b5563;--card:#fff;--line:#e0e3ee;--pri:#4f46e5;--ok:#047857;--warn:#b45309;--bad:#b91c1c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1020;--ink:#eceefb;--mut:#a5abc9;--card:#171a30;--line:#2a2f52;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1020;--ink:#eceefb;--mut:#a5abc9;--card:#171a30;--line:#2a2f52;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.wrap{grid-template-columns:380px minmax(0,1fr);align-items:start}}
+h1{font-size:clamp(1.9rem,5vw,2.6rem);margin:0 0 8px;line-height:1.1}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 20px}
+.phone{width:360px;max-width:100%;height:712px;background:#f9fafb;color:#111827;border-radius:32px;border:8px solid #111827;display:flex;flex-direction:column;overflow:hidden;position:relative;margin:0 auto;box-shadow:0 16px 36px rgba(0,0,0,.25)}
+@media(min-width:900px){.phone{position:sticky;top:16px}}
+.hd{height:64px;background:#4f46e5;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex:none}
+.hd b{font-size:1.1rem}
+.net{border:1px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:0 12px;min-height:44px;font:inherit;font-size:.82rem;cursor:pointer}
+.net[aria-pressed=true]{background:#fff;color:#4338ca;font-weight:700}
+.scr{flex:1;overflow:auto;padding:16px;display:none}.scr.on{display:block}
+.mapa{background:#e4e8f5;border-radius:12px;height:210px;margin-bottom:16px}.mapa svg{width:100%;height:100%}
+.v{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin-bottom:8px;min-height:64px}
+.v strong{display:block}.v small{color:#4b5563}
+.b{display:inline-block;border:1px solid;border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:600;color:#111827;background:#fff}
+.b.p{border-color:#4f46e5}.b.c{border-color:#047857}.b.n{border-color:#b91c1c}.b.w{border-color:#b45309}
+.cols{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.col{flex:0 0 78%;scroll-snap-align:start}
+.col h3{font-size:.95rem;margin:0 0 8px}
+select,input{width:100%;min-height:48px;border:1px solid #9ca3af;border-radius:8px;padding:0 12px;font:inherit;background:#fff;color:#111827;margin-top:6px}
+select{min-height:44px;margin-top:8px}
+label{font-size:.9rem;font-weight:600;display:block;margin-bottom:12px}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+input:focus-visible{outline:none;border-color:#4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,.4)}
+.btn{width:100%;min-height:48px;border:0;border-radius:8px;background:#4f46e5;color:#fff;font:inherit;font-weight:700;cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.nav{height:64px;display:flex;background:#fff;border-top:1px solid #e5e7eb;flex:none}
+.nav button{flex:1;border:0;background:none;font:inherit;font-size:.78rem;color:#374151;cursor:pointer;min-height:48px}
+.nav button[aria-current=true]{color:#4338ca;font-weight:700;box-shadow:inset 0 3px 0 #4f46e5}
+.toast{position:absolute;left:16px;right:16px;bottom:80px;background:#111827;color:#fff;padding:12px;border-radius:8px;font-size:.88rem;display:none}
+.flow{display:flex;gap:6px;align-items:center;font-size:.8rem;margin:10px 0}.flow span{flex:1;text-align:center;border:1.5px solid #4f46e5;border-radius:8px;padding:8px 2px;background:#eef2ff}
+.side h2{margin:0 0 6px;font-size:1.2rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pill{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 14px;min-height:44px;font:inherit;cursor:pointer}
+.pill[aria-selected=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+.pane{display:none}.pane.on{display:block}
+.pane ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pane li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.pane li b{display:block}.pane li span{color:var(--mut);font-size:.93rem}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.9rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.sc{overflow-x:auto}
+.note{color:var(--mut);font-size:.85rem;margin-top:14px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section aria-label="Protótipo">
+<div class="phone">
+ <div class="hd"><b>RotaCerta</b><button class="net" id="net" aria-pressed="false">Com sinal</button></div>
+
+ <div class="scr on" id="s0">
+  <div class="mapa"><svg viewBox="0 0 320 210" role="img" aria-label="Rota entre 5 visitas">
+   <path d="M50 160 L110 80 L170 120 L230 50 L270 140" fill="none" stroke="#4f46e5" stroke-width="3"/>
+   <g font-size="11" font-weight="700" text-anchor="middle" fill="#fff">
+   <circle cx="50" cy="160" r="12" fill="#4338ca"/><text x="50" y="164">1</text>
+   <circle cx="110" cy="80" r="12" fill="#4338ca"/><text x="110" y="84">2</text>
+   <circle cx="170" cy="120" r="12" fill="#4338ca"/><text x="170" y="124">3</text>
+   <circle cx="230" cy="50" r="12" fill="#047857"/><text x="230" y="54">✓</text>
+   <circle cx="270" cy="140" r="12" fill="#4338ca"/><text x="270" y="144">4</text></g></svg></div>
+  <div class="v"><strong>1. João Silva</strong><small>08:30 · 2,1 km</small> <span class="b p">Pendente</span></div>
+  <div class="v"><strong>2. Pedro Costa</strong><small>10:30 · 3,4 km</small> <span class="b p">Pendente</span></div>
+  <div class="v"><strong>Maria Santos</strong><small>09:45</small> <span class="b c">✓ Concluído</span></div>
+ </div>
+
+ <div class="scr" id="s1">
+  <div class="cols" id="cols"></div>
+ </div>
+
+ <div class="scr" id="s2">
+  <div class="v" style="padding:16px">
+   <h3 style="margin:0 0 12px">Nova venda</h3>
+   <label>Cliente<input id="cli" placeholder="Nome do cliente" autocomplete="off"></label>
+   <label>Valor (R$)<input id="val" inputmode="decimal" placeholder="0,00"></label>
+   <button class="btn" id="sv">Salvar venda</button>
+  </div>
+  <h3 style="font-size:.95rem">Vendas recentes</h3>
+  <div id="hist"></div>
+ </div>
+
+ <div class="scr" id="s3">
+  <h3 style="margin:0">Como funciona</h3>
+  <p style="margin:4px 0">Você anota, o app organiza e você vai de visita em visita.</p>
+  <div class="flow"><span>App no celular</span>→<span>Regras</span>→<span>Histórico</span></div>
+  <div class="v"><strong>Leads</strong><small>Anote o contato em segundos, com ou sem internet.</small></div>
+  <div class="v"><strong>Rota</strong><small>Ordem de visitas por distância e horário.</small></div>
+  <div class="v"><strong>Visitas</strong><small>Pendente, concluído ou não atendeu, com um toque.</small></div>
+  <div class="v"><strong>Venda</strong><small>Cliente, valor e data no fim da visita.</small></div>
+  <div class="v"><strong>Offline</strong><small>Sem sinal o app guarda e envia depois.</small></div>
+ </div>
+
+ <div class="toast" id="toast" role="status"></div>
+ <nav class="nav" aria-label="Navegação principal" id="nav">
+  <button aria-current="true" data-i="0">Mapa</button><button aria-current="false" data-i="1">Visitas</button><button aria-current="false" data-i="2">Venda</button><button aria-current="false" data-i="3">Como funciona</button>
+ </nav>
+</div>
+</section>
+
+<section class="side">
+<h1>acertaRota</h1>
+<p class="lead">Evolução do RotaCerta atual (mapa, fila, venda e “Como funciona”). Teste no celular ao lado: troque o status de uma visita, ligue o modo “Sem sinal” e salve uma venda.</p>
+<div class="pills" role="tablist" aria-label="Nível">
+ <button class="pill" role="tab" aria-selected="true" data-p="0">Vendedor</button>
+ <button class="pill" role="tab" aria-selected="false" data-p="1">Produto e design</button>
+ <button class="pill" role="tab" aria-selected="false" data-p="2">Tecnologia</button>
+ <button class="pill" role="tab" aria-selected="false" data-p="3">Diretoria</button>
+ <button class="pill" role="tab" aria-selected="false" data-p="4">Roadmap</button>
+</div>
+
+<div class="pane on"><ul>
+ <li><b>Anotar em segundos</b><span>Cadastro de lead com poucos campos e venda em dois campos, tudo com alvo de toque de 48 px.</span></li>
+ <li><b>Funciona sem sinal</b><span>A venda fica como “Aguardando envio” e sobe quando a conexão volta. É o que o mockup mostra no botão “Com sinal / Sem sinal”.</span></li>
+ <li><b>Troca de status sem arrastar</b><span>Além do arrastar, cada cartão tem um seletor, que é mais fácil de usar na rua.</span></li>
+</ul></div>
+
+<div class="pane"><ul>
+ <li><b>Corrigido nesta versão</b><span>Cabeçalho e barra inferior de 64 px (grade de 8). Foco visível nos campos. Feedback no toque do botão em 100 ms. Navegação inferior entre as telas. Selos de status com borda e texto escuro, que não dependem só de cor. Movimento reduzido respeitado.</span></li>
+ <li><b>Uma ação principal por tela</b><span>Mapa: iniciar a rota. Visitas: mudar status. Venda: salvar.</span></li>
+ <li><b>Ponto de atenção</b><span>O índigo #6366f1 da marca fica abaixo de 4,5:1 com texto branco. Usei #4f46e5 nos botões e no cabeçalho. Vale validar com uma ferramenta de contraste.</span></li>
+ <li><b>Próxima melhoria</b><span>Tela de vazio com chamada para ação e mensagens de erro que dizem como resolver.</span></li>
+</ul></div>
+
+<div class="pane"><ul>
+ <li><b>Inconsistência a resolver</b><span>O README propõe React Native, Node e Fastify, Supabase e Mapbox. O mock real é Vite com React, e a apresentação diz que banco, hospedagem e pagamento ainda não foram decididos. Recomendo registrar a decisão em um documento curto (ADR) após a validação com vendedores.</span></li>
+ <li><b>Offline primeiro</b><span>Fila local (IndexedDB) com identificador por registro e sincronização que não duplica vendas.</span></li>
+ <li><b>Quando houver login</b><span>Regras de acesso por linha no banco, para que cada vendedor veja só os próprios clientes, e cuidado com LGPD, pois há dados de contato de terceiros.</span></li>
+ <li><b>Qualidade</b><span>Testes automáticos de ordem de rota, mudança de status e sincronização. Pipeline de integração depois da validação.</span></li>
+</ul></div>
+
+<div class="pane"><ul>
+ <li><b>Hipótese a provar</b><span>Vendedor autônomo troca papel e WhatsApp por um app que ele consegue usar em 30 segundos por venda.</span></li>
+ <li><b>Metas de usabilidade do projeto</b><span>Primeira venda em até 30 s, no máximo 2 erros de validação por sessão, abandono do formulário até 5%.</span></li>
+ <li><b>Risco principal</b><span>Sem validar com 3 a 5 vendedores reais, qualquer escolha de tecnologia ou preço é palpite.</span></li>
+ <li><b>Fora desta rodada</b><span>Login, cobrança, banco, hospedagem e infraestrutura, conforme a própria apresentação.</span></li>
+</ul></div>
+
+<div class="pane"><div class="sc"><table>
+<tr><th>Bloco</th><th>Entrega</th><th>Pronto quando</th></tr>
+<tr><td>F0 Base</td><td>Shell e navegação</td><td>4 telas navegam</td></tr>
+<tr><td>F1 Lead/visita</td><td>Cadastro, lista, edição</td><td>Criar e alterar sem sair</td></tr>
+<tr><td>F2 Rota</td><td>Ordem por distância e horário</td><td>Ordem muda com o endereço</td></tr>
+<tr><td>F3 Fila</td><td>Colunas por status</td><td>Item migra de coluna</td></tr>
+<tr><td>F4 Venda</td><td>Formulário e histórico</td><td>Aparece na lista na hora</td></tr>
+<tr><td>F5 Offline</td><td>Fila local e sincronização</td><td>Registra sem sinal e envia depois</td></tr>
+<tr><td>F6 Fechamento</td><td>Acessibilidade e teste com 3–5 vendedores</td><td>Sem bloqueador crítico</td></tr></table></div>
+<p class="note">Cronograma do material: 8 semanas (base, lead e lista, rota e fila, venda e offline na 7, validação na 8).</p></div>
+<p class="note">Mockup com dados fictícios, baseado nos arquivos enviados.</p>
+</section>
+</main>
+<script>
+(function(){
+var T=document.getElementById("toast"),tm,off=false;
+function toast(m){T.textContent=m;T.style.display="block";clearTimeout(tm);tm=setTimeout(function(){T.style.display="none"},3000)}
+var V=[{n:"João Silva",h:"08:30",s:"p"},{n:"Pedro Costa",h:"10:30",s:"p"},{n:"Carlos Ferreira",h:"13:00",s:"p"},{n:"Maria Santos",h:"09:45",s:"c"}];
+var L={p:"Pendente",c:"Concluído",n:"Não atendeu"};
+function cols(){var h="";["p","c","n"].forEach(function(k){var it=V.filter(function(v){return v.s==k});
+h+='<div class="col"><h3>'+L[k]+" ("+it.length+")</h3>";
+if(!it.length)h+='<div class="v"><small>Nenhuma visita aqui. Troque o status de um cartão para ele aparecer.</small></div>';
+V.forEach(function(v,i){if(v.s!=k)return;h+='<div class="v"><strong>'+v.n+'</strong><small>'+v.h+'</small><select aria-label="Status de '+v.n+'" data-i="'+i+'"><option value="p"'+(k=="p"?" selected":"")+'>Pendente</option><option value="c"'+(k=="c"?" selected":"")+'>Concluído</option><option value="n"'+(k=="n"?" selected":"")+'>Não atendeu</option></select></div>'});
+h+="</div>"});document.getElementById("cols").innerHTML=h;
+document.querySelectorAll("#cols select").forEach(function(s){s.onchange=function(){V[s.dataset.i].s=s.value;cols();toast("Visita movida para "+L[s.value])}})}
+cols();
+var H=[{c:"João Silva",v:"250,00",d:"10/12",q:0},{c:"Maria Santos",v:"180,50",d:"09/12",q:0}],hs=document.getElementById("hist");
+function hist(){hs.innerHTML=H.map(function(x){return '<div class="v"><strong>'+x.c+'</strong><small>R$ '+x.v+" · "+x.d+'</small> '+(x.q?'<span class="b w">Aguardando envio</span>':"")+"</div>"}).join("")}
+hist();
+document.getElementById("sv").onclick=function(){var c=document.getElementById("cli"),v=document.getElementById("val");
+if(!c.value.trim()||!v.value.trim()){toast("Preencha o cliente e o valor para salvar.");(c.value.trim()?v:c).focus();return}
+H.unshift({c:c.value.trim(),v:v.value.trim(),d:"hoje",q:off?1:0});c.value="";v.value="";hist();
+toast(off?"Venda salva no aparelho. Envio quando o sinal voltar.":"Venda salva.")};
+var nb=document.getElementById("net");
+nb.onclick=function(){off=!off;nb.setAttribute("aria-pressed",off);nb.textContent=off?"Sem sinal":"Com sinal";
+if(!off){var n=H.filter(function(x){return x.q}).length;H.forEach(function(x){x.q=0});hist();if(n)toast(n+" venda(s) enviada(s).")}};
+document.querySelectorAll("#nav button").forEach(function(b){b.onclick=function(){
+document.querySelectorAll("#nav button").forEach(function(x){x.setAttribute("aria-current",x===b)});
+document.querySelectorAll(".scr").forEach(function(x,i){x.classList.toggle("on",i==b.dataset.i)})}});
+var ps=document.querySelectorAll(".pill"),pn=document.querySelectorAll(".pane");
+ps.forEach(function(b){b.onclick=function(){ps.forEach(function(x){x.setAttribute("aria-selected",x===b)});pn.forEach(function(x,i){x.classList.toggle("on",i==b.dataset.p)})}});
+})();
+</script>
+</body>
+</html>
